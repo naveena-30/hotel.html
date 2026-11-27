@@ -1,0 +1,368 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grand Horizon | Modern Hotel</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: #f8f7f3;
+            color: #222;
+        }
+
+        /* Navigation */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 22px 8%;
+            background: #102c2b;
+            color: white;
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 25px;
+            font-size: 15px;
+        }
+
+        nav a:hover {
+            color: #d8b477;
+        }
+
+        /* Hero section */
+        .hero {
+            height: 85vh;
+            background:
+            linear-gradient(rgba(0,0,0,.45), rgba(0,0,0,.45)),
+            url('https://images.unsplash.com/photo-1566073771259-6a8506099945?w=1600')
+            center/cover no-repeat;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            padding: 20px;
+        }
+
+        .hero-content h1 {
+            font-size: 65px;
+            margin-bottom: 20px;
+        }
+
+        .hero-content p {
+            font-size: 19px;
+            margin-bottom: 30px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 14px 30px;
+            background: #c6a36a;
+            color: white;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+            transition: .3s;
+        }
+
+        .btn:hover {
+            background: #102c2b;
+        }
+
+        /* Booking */
+        .booking {
+            background: white;
+            padding: 35px 8%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            box-shadow: 0 5px 20px #00000012;
+        }
+
+        .booking input {
+            padding: 13px;
+            border: 1px solid #ddd;
+            min-width: 180px;
+        }
+
+        /* Sections */
+        section {
+            padding: 80px 8%;
+            text-align: center;
+        }
+
+        .section-title {
+            font-size: 36px;
+            color: #102c2b;
+            margin-bottom: 15px;
+        }
+
+        .subtitle {
+            color: #777;
+            margin-bottom: 40px;
+        }
+
+        /* Rooms */
+        .rooms {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 25px;
+        }
+
+        .room-card {
+            background: white;
+            box-shadow: 0 5px 20px #00000012;
+            overflow: hidden;
+            transition: .3s;
+        }
+
+        .room-card:hover {
+            transform: translateY(-8px);
+        }
+
+        .room-card img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+        }
+
+        .room-card h3 {
+            margin: 20px;
+            color: #102c2b;
+        }
+
+        .room-card p {
+            margin: 0 20px 20px;
+            color: #777;
+        }
+
+        /* About */
+        .about {
+            background: #eae9e3;
+        }
+
+        .about p {
+            max-width: 750px;
+            margin: 20px auto;
+            line-height: 1.8;
+            color: #555;
+        }
+
+        /* Services */
+        .services {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 25px;
+        }
+
+        .service {
+            padding: 30px;
+            background: white;
+            box-shadow: 0 5px 15px #00000010;
+        }
+
+        .service h3 {
+            color: #b08d57;
+            margin-bottom: 12px;
+        }
+
+        /* Footer */
+        footer {
+            background: #102c2b;
+            color: white;
+            text-align: center;
+            padding: 35px;
+            line-height: 2;
+        }
+
+        @media(max-width: 768px) {
+            header {
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            nav a {
+                margin: 0 7px;
+                font-size: 13px;
+            }
+
+            .hero-content h1 {
+                font-size: 40px;
+            }
+
+            .hero-content p {
+                font-size: 16px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <header>
+        <div class="logo">GRAND HORIZON</div>
+
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#rooms">Rooms</a>
+            <a href="#services">Services</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </header>
+
+    <!-- Hero -->
+    <div class="hero" id="home">
+        <div class="hero-content">
+            <h1>Experience Luxury</h1>
+            <p>Where Comfort Meets Elegance</p>
+            <a href="#booking" class="btn">Book Your Stay</a>
+        </div>
+    </div>
+
+    <!-- Booking -->
+    <div class="booking" id="booking">
+        <input type="date" id="checkin">
+        <input type="date" id="checkout">
+
+        <select id="guests" class="btn">
+            <option value="1">1 Guest</option>
+            <option value="2">2 Guests</option>
+            <option value="3">3 Guests</option>
+            <option value="4">4 Guests</option>
+        </select>
+
+        <button class="btn" onclick="bookRoom()">
+            Check Availability
+        </button>
+    </div>
+
+    <!-- About -->
+    <section class="about" id="about">
+        <h2 class="section-title">Welcome to Grand Horizon</h2>
+        <p>
+            Discover a world of comfort, elegance and unforgettable
+            hospitality. Grand Horizon is a modern luxury hotel
+            designed to provide you with a peaceful and memorable stay.
+            Enjoy premium accommodation, delicious dining and world-class
+            hospitality.
+        </p>
+    </section>
+
+    <!-- Rooms -->
+    <section id="rooms">
+        <h2 class="section-title">Our Luxury Rooms</h2>
+        <p class="subtitle">Choose your perfect space to relax.</p>
+
+        <div class="rooms">
+
+            <div class="room-card">
+                <img src="https://images.unsplash.com/photo-1611892440504-42a792e24d32?w=800">
+                <h3>Deluxe Room</h3>
+                <p>Elegant interiors and comfortable accommodation.</p>
+            </div>
+
+            <div class="room-card">
+                <img src="https://images.unsplash.com/photo-1590490360182-c33d57733427?w=800">
+                <h3>Luxury Suite</h3>
+                <p>Premium luxury with spacious interiors.</p>
+            </div>
+
+            <div class="room-card">
+                <img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?w=800">
+                <h3>Premium Room</h3>
+                <p>A beautiful room for a relaxing experience.</p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Services -->
+    <section id="services" class="about">
+        <h2 class="section-title">Our Services</h2>
+        <p class="subtitle">Everything you need for a perfect stay.</p>
+
+        <div class="services">
+
+            <div class="service">
+                <h3>🍽 Restaurant</h3>
+                <p>Delicious food and fine dining.</p>
+            </div>
+
+            <div class="service">
+                <h3>🏊 Swimming Pool</h3>
+                <p>Relax and refresh in our pool.</p>
+            </div>
+
+            <div class="service">
+                <h3>💆 Spa & Wellness</h3>
+                <p>Enjoy a peaceful wellness experience.</p>
+            </div>
+
+            <div class="service">
+                <h3>🚗 Parking</h3>
+                <p>Safe and convenient vehicle parking.</p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <h2>GRAND HORIZON</h2>
+        <p>Luxury | Comfort | Hospitality</p>
+        <p>Email: info@grandhorizon.com</p>
+        <p>Phone: +91 98765 43210</p>
+        <p>© 2026 Grand Horizon. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        function bookRoom() {
+            let checkin = document.getElementById("checkin").value;
+            let checkout = document.getElementById("checkout").value;
+            let guests = document.getElementById("guests").value;
+
+            if (!checkin || !checkout) {
+                alert("Please select check-in and check-out dates!");
+                return;
+            }
+
+            if (new Date(checkout) <= new Date(checkin)) {
+                alert("Check-out date must be after check-in date!");
+                return;
+            }
+
+            alert(
+                "Booking request submitted!\n" +
+                "Check-in: " + checkin +
+                "\nCheck-out: " + checkout +
+                "\nGuests: " + guests
+            );
+        }
+    </script>
+
+</body>
+</html>
